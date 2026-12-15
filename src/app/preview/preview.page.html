@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Fotografía</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="preview-container">
+    @if (fotografiaUrl) {
+      <ion-img
+        class="preview-image"
+        [src]="fotografiaUrl"
+        alt="Fotografía capturada">
+      </ion-img>
+    } @else {
+      <p>No se encontró la fotografía.</p>
+    }
+
+    <div class="preview-buttons">
+      <ion-button class="action-button" (click)="volverAlMenu()">
+        Cancelar
+      </ion-button>
+      <ion-button class="action-button" (click)="continuar()">
+        Aceptar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

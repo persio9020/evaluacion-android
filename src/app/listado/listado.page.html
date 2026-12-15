@@ -1,0 +1,47 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Listado de Fotos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="listado-container">
+
+    @if (cargando) {
+      <p>Cargando fotografías...</p>
+    } @else if (error) {
+      <ion-text color="danger">
+        <p>{{ error }}</p>
+      </ion-text>
+    } @else if (fotografias.length === 0) {
+      <p>No hay fotografías almacenadas.</p>
+    } @else {
+
+      <ion-list>
+        @for (fotografia of fotografias; track fotografia.id) {
+          <ion-item
+            button
+            (click)="seleccionarFotografia(fotografia)">
+
+            <ion-label>
+              Foto {{ fotografia.id }}
+            </ion-label>
+
+          </ion-item>
+        }
+      </ion-list>
+
+    }
+
+    <ion-button
+      class="listado-button"
+      expand="block"
+      (click)="volverAlMenu()">
+      Aceptar
+    </ion-button>
+
+  </div>
+
+</ion-content>

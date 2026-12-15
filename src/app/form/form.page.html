@@ -1,0 +1,64 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      {{ modoConsulta ? 'Detalle de Fotografía' : 'Formulario' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="form-container">
+
+    @if (fotografiaUrl) {
+      <img
+        class="form-image"
+        [src]="fotografiaUrl"
+        alt="Fotografía">
+    }
+
+    <div class="form-field">
+      <ion-label>Nombre</ion-label>
+
+      <ion-input
+        name="nombre"
+        [(ngModel)]="nombre"
+        placeholder="Nombre"
+        [readonly]="modoConsulta">
+      </ion-input>
+    </div>
+
+    <div class="form-field">
+      <ion-label>Descripción</ion-label>
+
+      <ion-textarea
+        name="descripcion"
+        [(ngModel)]="descripcion"
+        placeholder="Descripción"
+        [rows]="3"
+        [readonly]="modoConsulta">
+      </ion-textarea>
+    </div>
+
+    <div class="form-buttons">
+
+      @if (!modoConsulta) {
+        <ion-button
+          class="action-button"
+          (click)="volver()">
+          Cancelar
+        </ion-button>
+      }
+
+      <ion-button
+        class="action-button"
+        (click)="guardar()">
+        Aceptar
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>
