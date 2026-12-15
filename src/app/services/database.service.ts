@@ -55,7 +55,7 @@ export class DatabaseService {
   async listarFotografias(): Promise<Fotografia[]> {
     await this.inicializar();
 
-    const resultado = await this.db!.query(`SELECT * FROM fotografias ORDER BY id DESC`);
+    const resultado = await this.db!.query(`SELECT * FROM fotografias ORDER BY id ASC`);
 
     return (resultado.values ?? []) as Fotografia[];
   }

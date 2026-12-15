@@ -1,10 +1,10 @@
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar class="app-toolbar">
     <ion-title>Fotografía</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content class="app-content" [fullscreen]="true">
   <div class="preview-container">
     @if (fotografiaUrl) {
       <ion-img
@@ -17,10 +17,10 @@
     }
 
     <div class="preview-buttons">
-      <ion-button class="action-button" (click)="volverAlMenu()">
+      <ion-button class="app-button action-button" (click)="volverAlMenu()">
         Cancelar
       </ion-button>
-      <ion-button class="action-button" (click)="continuar()">
+      <ion-button class="app-button action-button" (click)="continuar()">
         Aceptar
       </ion-button>
     </div>

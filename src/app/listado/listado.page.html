@@ -1,11 +1,11 @@
 
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar class="app-toolbar">
     <ion-title>Listado de Fotos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content class="app-content" [fullscreen]="true">
 
   <div class="listado-container">
 
@@ -19,9 +19,10 @@
       <p>No hay fotografías almacenadas.</p>
     } @else {
 
-      <ion-list>
+      <ion-list class="app-list">
         @for (fotografia of fotografias; track fotografia.id) {
           <ion-item
+            class="app-list-item"
             button
             (click)="seleccionarFotografia(fotografia)">
 
@@ -36,7 +37,7 @@
     }
 
     <ion-button
-      class="listado-button"
+      class="app-button listado-button"
       expand="block"
       (click)="volverAlMenu()">
       Aceptar

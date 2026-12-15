@@ -1,22 +1,22 @@
 
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar class="app-toolbar">
     <ion-title>Menú</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content class="app-content" [fullscreen]="true">
   <div class="menu-container">
 
     <ion-button
-      class="menu-button"
+      class="app-button menu-button"
       expand="block"
       (click)="tomarFotografia()">
       Tomar Fotografía
     </ion-button>
 
     <ion-button
-      class="menu-button"
+      class="app-button menu-button"
       expand="block"
       (click)="listarFotografias()">
       Listado de Fotos

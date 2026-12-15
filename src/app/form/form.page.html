@@ -1,13 +1,13 @@
 
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar class="app-toolbar">
     <ion-title>
       {{ modoConsulta ? 'Detalle de Fotografía' : 'Formulario' }}
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content class="app-content" [fullscreen]="true">
 
   <div class="form-container">
 
@@ -22,6 +22,7 @@
       <ion-label>Nombre</ion-label>
 
       <ion-input
+        class="app-input"
         name="nombre"
         [(ngModel)]="nombre"
         placeholder="Nombre"
@@ -33,6 +34,7 @@
       <ion-label>Descripción</ion-label>
 
       <ion-textarea
+        class="app-input"
         name="descripcion"
         [(ngModel)]="descripcion"
         placeholder="Descripción"
@@ -45,14 +47,14 @@
 
       @if (!modoConsulta) {
         <ion-button
-          class="action-button"
+          class="app-button action-button"
           (click)="volver()">
           Cancelar
         </ion-button>
       }
 
       <ion-button
-        class="action-button"
+        class="app-button action-button"
         (click)="guardar()">
         Aceptar
       </ion-button>

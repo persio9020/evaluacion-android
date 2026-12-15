@@ -1,37 +1,92 @@
 /*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * Estilos globales de la aplicación.
+ * Paleta: azul celeste vivo con superficies claras.
  */
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+:root {
+  --app-primary: #00aeea;
+  --app-primary-dark: #008fc4;
+  --app-primary-soft: #e5f8ff;
+  --app-background: #f2faff;
+  --app-surface: #ffffff;
+  --app-text: #173746;
+  --app-muted: #58727e;
+  --app-border: #a9ddeb;
 
-/* Basic CSS for apps built with Ionic */
+  --ion-color-primary: var(--app-primary);
+  --ion-color-primary-rgb: 0, 174, 234;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--app-primary-dark);
+  --ion-color-primary-tint: #1ab8ed;
+}
+
+/* Ionic core */
+@import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Elementos compartidos */
+ion-toolbar.app-toolbar {
+  --background: var(--app-primary);
+  --color: #ffffff;
+  text-align: center;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+ion-content.app-content {
+  --background: var(--app-background);
+  --color: var(--app-text);
+}
+
+ion-button.app-button {
+  height: 44px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  --background: var(--app-primary);
+  --background-activated: var(--app-primary-dark);
+  --background-hover: var(--app-primary-dark);
+  --color: #ffffff;
+  --border-radius: 8px;
+  --border-width: 0;
+  --box-shadow: 0 2px 5px rgb(0 126 170 / 18%);
+}
+
+ion-input.app-input,
+ion-textarea.app-input {
+  width: 100%;
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --placeholder-color: #78909c;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+}
+
+ion-item.app-list-item {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --min-height: 42px;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  --border-color: var(--app-border);
+  --border-width: 0 0 1px 0;
+  font-size: 14px;
+}
+
+ion-list.app-list {
+  padding: 0;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
