@@ -1,0 +1,7 @@
+{
+  "name": "evaluacion-android",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
