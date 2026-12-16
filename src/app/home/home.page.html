@@ -1,102 +1,26 @@
-<ion-header class="weather-header">
-  <ion-toolbar>
-    <ion-title>ClimaApp</ion-title>
+
+<ion-header>
+  <ion-toolbar class="app-toolbar">
+    <ion-title>Menú</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="weather-content">
-  <main class="weather-page">
-    <section class="intro">
-      <p class="eyebrow">CONSULTA METEOROLÓGICA</p>
-      <h1>Estado del tiempo</h1>
-      <p class="intro-description">
-        Consulta las condiciones meteorológicas actuales.
-      </p>
-    </section>
-
-    @if (cargando) {
-      <section class="status-card loading-state" aria-live="polite">
-        <ion-spinner name="crescent"></ion-spinner>
-        <p>Consultando información meteorológica...</p>
-      </section>
-    }
-
-    @if (mensajeError) {
-      <section class="status-card error-state" role="alert">
-        <span class="status-icon">!</span>
-        <div>
-          <h2>No fue posible consultar el clima</h2>
-          <p>{{ mensajeError }}</p>
-        </div>
-      </section>
-    }
-
-    @if (clima; as datos) {
-      <section class="weather-card" aria-live="polite">
-        <div class="weather-card-heading">
-          <div>
-            <p class="location-label">UBICACIÓN</p>
-            <h2>Bogotá, Colombia</h2>
-          </div>
-          <span class="weather-symbol" aria-hidden="true">
-            {{ obtenerIconoClima(datos.codigoClima) }}
-          </span>
-        </div>
-
-        <div class="current-weather">
-          <p class="temperature">{{ datos.temperatura | number:'1.0-1' }}<span>°C</span></p>
-          <p class="weather-description">{{ datos.descripcionClima }}</p>
-        </div>
-
-        <div class="weather-divider"></div>
-
-        <div class="weather-details">
-          <article class="detail-card">
-            <span class="detail-icon" aria-hidden="true">💧</span>
-            <div>
-              <p class="detail-label">Humedad</p>
-              <p class="detail-value">{{ datos.humedad }}<span>%</span></p>
-            </div>
-          </article>
-
-          <article class="detail-card">
-            <span class="detail-icon" aria-hidden="true">💨</span>
-            <div>
-              <p class="detail-label">Viento</p>
-              <p class="detail-value">{{ datos.velocidadViento }}<span> km/h</span></p>
-            </div>
-          </article>
-        </div>
-
-        <p class="updated-at">
-          Última actualización: {{ datos.fechaHora }}
-        </p>
-      </section>
-    } @else if (!cargando && !mensajeError) {
-      <section class="empty-state">
-        <span class="empty-icon" aria-hidden="true">🌤️</span>
-        <h2>Consulta el clima</h2>
-        <p>
-          Presiona el botón para obtener la información meteorológica actual
-          de Bogotá mediante el servicio REST.
-        </p>
-      </section>
-    }
+<ion-content class="app-content" [fullscreen]="true">
+  <div class="menu-container">
 
     <ion-button
-      class="read-button"
+      class="app-button menu-button"
       expand="block"
-      (click)="leerClima()"
-      [disabled]="cargando">
-      @if (cargando) {
-        Consultando...
-      } @else {
-        Leer REST
-      }
+      (click)="tomarFotografia()">
+      Tomar Fotografía
     </ion-button>
 
-    <footer class="page-footer">
-      Información meteorológica proporcionada por Open-Meteo.
-    </footer>
-  </main>
+    <ion-button
+      class="app-button menu-button"
+      expand="block"
+      (click)="listarFotografias()">
+      Listado de Fotos
+    </ion-button>
+
+  </div>
 </ion-content>

@@ -2,7 +2,13 @@ import { Injectable } from '@angular/core';
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
 import type { SQLiteDBConnection } from '@capacitor-community/sqlite';
 
-import type { Fotografia } from '../models/fotografia.model';
+export interface Fotografia {
+  id?: number;
+  nombre: string;
+  descripcion: string;
+  ruta_fotografia: string;
+  fecha_creacion?: string;
+}
 
 @Injectable({
   providedIn: 'root',
