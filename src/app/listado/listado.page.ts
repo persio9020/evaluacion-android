@@ -11,9 +11,8 @@ import {
   IonLabel,
   IonText,
 } from '@ionic/angular';
-
+import type { Fotografia } from '../models/fotografia.model';
 import { DatabaseService } from '../services/database.service';
-import type { Fotografia } from '../services/database.service';
 
 @Component({
   selector: 'app-listado',
